@@ -1,0 +1,19 @@
+DEFAULT THRESHOLD (0.50)
+              precision    recall  f1-score   support
+
+      Benign       0.96      0.99      0.97        72
+   Malignant       0.97      0.93      0.95        42
+
+    accuracy                           0.96       114
+   macro avg       0.97      0.96      0.96       114
+weighted avg       0.97      0.96      0.96       114
+
+TUNED THRESHOLD (0.63)
+              precision    recall  f1-score   support
+
+      Benign       0.95      1.00      0.97        72
+   Malignant       1.00      0.90      0.95        42
+
+    accuracy                           0.96       114
+   macro avg       0.97      0.95      0.96       114
+weighted avg       0.97      0.96      0.96       114

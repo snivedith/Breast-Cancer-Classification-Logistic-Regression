@@ -1,0 +1,128 @@
+
+BREAST CANCER CLASSIFICATION - KEY FINDINGS
+==========================================
+
+Dataset
+-------
+Total samples: 569
+Input features: 30
+Benign samples: 357
+Malignant samples: 212
+Training samples: 455
+Testing samples: 114
+
+Target Encoding
+---------------
+0 = Benign
+1 = Malignant (positive class)
+
+Preprocessing
+-------------
+Stratified 80:20 train-test split.
+StandardScaler fitted exclusively on training data.
+Preprocessing and model combined in a pipeline.
+
+Cross-Validation
+----------------
+Mean accuracy: 0.9736
+Accuracy standard deviation: 0.0149
+Mean ROC-AUC: 0.9958
+
+Test Set Model Evaluation
+-------------------------
+                        Model  Accuracy  Precision  Recall     F1  Specificity  ROC_AUC  TrueNegative  FalsePositive  FalseNegative  TruePositive
+                     Baseline    0.6316      0.000  0.0000 0.0000       1.0000    0.500            72              0             42             0
+Logistic Regression - Default    0.9649      0.975  0.9286 0.9512       0.9861    0.996            71              1              3            39
+  Logistic Regression - Tuned    0.9649      1.000  0.9048 0.9500       1.0000    0.996            72              0              4            38
+
+Default Threshold
+-----------------
+Threshold: 0.50
+Accuracy: 0.9649
+Precision: 0.9750
+Recall: 0.9286
+F1-score: 0.9512
+False positives: 1
+False negatives: 3
+
+Tuned Threshold
+---------------
+Threshold: 0.63
+Accuracy: 0.9649
+Precision: 1.0000
+Recall: 0.9048
+F1-score: 0.9500
+False positives: 0
+False negatives: 4
+
+Threshold Selection
+-------------------
+The threshold was selected by maximizing F1-score
+using out-of-fold predictions on training data.
+
+The test set was not used for threshold selection.
+
+Changing the classification threshold affects
+precision, recall and confusion matrix results.
+
+Threshold tuning does not change the underlying
+predicted probabilities or ROC-AUC score.
+
+It is not guaranteed to improve test performance.
+
+ROC-AUC: 0.9960
+Average Precision: 0.9943
+
+Sigmoid Function
+----------------
+P(y=1|x) = 1 / (1 + exp(-z))
+
+where z = intercept + weighted sum of features.
+
+The sigmoid function converts the linear model
+output into a probability between zero and one.
+
+A threshold converts the probability into a
+binary class prediction.
+
+Coefficient Interpretation
+--------------------------
+Positive coefficients increase the estimated
+log-odds of malignancy, holding other features
+constant.
+
+Negative coefficients decrease the estimated
+log-odds of malignancy.
+
+Because features are standardized, coefficients
+represent changes per standard deviation of a
+feature.
+
+Coefficients do not establish causal effects.
+
+Top 10 Coefficients
+-------------------
+            Feature  Coefficient  AbsoluteCoefficient  OddsRatio
+      worst texture       1.4341               1.4341     4.1958
+       radius error       1.2333               1.2333     3.4326
+     worst symmetry       1.0613               1.0613     2.8900
+mean concave points       0.9528               0.9528     2.5930
+    worst concavity       0.9114               0.9114     2.4878
+         area error       0.9090               0.9090     2.4819
+  compactness error      -0.9069               0.9069     0.4038
+         worst area       0.9005               0.9005     2.4608
+       worst radius       0.8970               0.8970     2.4522
+     mean concavity       0.7823               0.7823     2.1865
+
+Limitations
+-----------
+1. Results are based on one dataset and test split.
+2. Correlated features may affect coefficient stability.
+3. Logistic regression assumes a linear relationship
+   between features and the log-odds of the target.
+4. Predicted probabilities are not independently
+   validated for calibration.
+5. F1-based threshold selection is an educational
+   choice, not a clinically validated decision rule.
+6. This model is not suitable for clinical diagnosis
+   without extensive independent validation.
